@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amigo Invisible</title>
+<link rel="stylesheet" href="/css/styles.css">
+<script src="/js/app.js" defer></script>
+</head>
+<body>
+<main>
+  <nav><a href="#organizar">Organizar</a><a href="#ver">Ver mi resultado</a></nav>
+
+  <section id="organizar">
+    <h1>Organiza tu Amigo Invisible</h1>
+    <form id="draw-form" novalidate>
+      <div class="card">
+        <div id="people"></div>
+        <button type="button" id="add" class="secondary">+ Añadir participante</button>
+      </div>
+      <div class="card">
+        <label for="secret">Clave de organizador</label>
+        <input id="secret" type="password" autocomplete="off">
+        <p class="hint">Al confirmar, el sorteo anterior y sus contraseñas dejan de funcionar.</p>
+      </div>
+      <p class="error" role="alert"></p>
+      <button>Confirmar participantes</button>
+    </form>
+  </section>
+
+  <section id="credenciales" hidden>
+    <h1>¡Participantes confirmados!</h1>
+    <p>Estas son las nuevas contraseñas de cada participante. Guarda y entrega a cada persona únicamente su contraseña.</p>
+    <p class="warning">Repártelas en privado. No volverán a mostrarse cuando salgas de esta pantalla.</p>
+    <div class="card">
+      <table><thead><tr><th>Participante</th><th>Contraseña</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <button id="copy">Copiar contraseñas</button>
+    <button id="download" class="secondary">Descargar .txt</button>
+    <button id="done" class="secondary">Ya las he guardado</button>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="ver" hidden>
+    <h1>Descubre tu amigo invisible</h1>
+    <form id="reveal-form" class="card" novalidate>
+      <label for="name">Tu nombre</label>
+      <input id="name" autocomplete="off">
+      <label for="password">Tu contraseña</label>
+      <input id="password" type="password" autocomplete="off" autocapitalize="none">
+      <p class="error" role="alert"></p>
+      <button>Ver mi amigo invisible</button>
+    </form>
+    <div id="result" class="card" hidden aria-live="polite">
+      <p>¡Tu amigo invisible es:</p>
+      <p id="friend"></p>
+      <button id="change" class="secondary">Cambiar de participante</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
