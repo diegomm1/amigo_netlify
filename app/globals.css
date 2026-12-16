@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body {
+  min-height: 100dvh;
+  background-image: radial-gradient(60rem 40rem at 50% -10%, rgba(123,44,191,.28), transparent 70%), radial-gradient(40rem 30rem at 90% 110%, rgba(0,240,255,.12), transparent 70%);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+}
+.glass {
+  background: rgba(255,255,255,.03);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,240,255,.22);
+  box-shadow: 0 0 40px rgba(123,44,191,.18);
+}
+.boton {
+  font-family: var(--font-display), sans-serif; font-weight: 700; color: #070B14;
+  background: linear-gradient(110deg, #00F0FF, #b78cff);
+  border-radius: 999px; box-shadow: 0 0 32px rgba(0,240,255,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.boton:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(0,240,255,.55); }
+button:focus-visible { outline: 2px solid #00F0FF; outline-offset: 3px; }
+.holo { position: relative; overflow: hidden; }
+.holo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(0,240,255,.14) 48%, rgba(123,44,191,.22) 56%, transparent 68%);
+  transform: translateX(-100%); animation: barrido 3.5s ease-in-out infinite;
+}
+@keyframes barrido { 60%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
